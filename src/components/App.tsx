@@ -1,4 +1,5 @@
 import type { FC } from 'hono/jsx';
+import { raw } from 'hono/html';
 import { COUNTRY_NAMES, COMMON_COUNTRIES } from '../config';
 
 interface AppProps {
@@ -78,63 +79,62 @@ export const App: FC<AppProps> = ({ inferredCountry }) => (
       </div>
     </main>
 
-    <script>{clientScript(inferredCountry)}</script>
+    {raw(`<script>${clientScript(inferredCountry)}</script>`)}
   </div>
 );
 
 function clientScript(defaultCountry: string): string {
   return `
 (function() {
-  const phoneInput = document.getElementById('phone-input');
-  const messageInput = document.getElementById('message-input');
-  const statusBadge = document.getElementById('status-badge');
-  const statusText = document.getElementById('status-text');
-  const resultSection = document.getElementById('result-section');
-  const resultLink = document.getElementById('result-link');
-  const resultReason = document.getElementById('result-reason');
-  const openBtn = document.getElementById('open-btn');
-  const copyLinkBtn = document.getElementById('copy-link-btn');
-  const copyDigitsBtn = document.getElementById('copy-digits-btn');
-  const countryPicker = document.getElementById('country-picker');
-  const countrySelect = document.getElementById('country-select');
-  const alternatesSection = document.getElementById('alternates-section');
-  const alternatesList = document.getElementById('alternates-list');
+  var phoneInput = document.getElementById("phone-input");
+  var messageInput = document.getElementById("message-input");
+  var statusBadge = document.getElementById("status-badge");
+  var statusText = document.getElementById("status-text");
+  var resultSection = document.getElementById("result-section");
+  var resultLink = document.getElementById("result-link");
+  var resultReason = document.getElementById("result-reason");
+  var openBtn = document.getElementById("open-btn");
+  var copyLinkBtn = document.getElementById("copy-link-btn");
+  var copyDigitsBtn = document.getElementById("copy-digits-btn");
+  var countryPicker = document.getElementById("country-picker");
+  var countrySelect = document.getElementById("country-select");
+  var alternatesSection = document.getElementById("alternates-section");
+  var alternatesList = document.getElementById("alternates-list");
 
-  let currentResult = null;
-  let debounceTimer = null;
-  let inferredCountry = '${defaultCountry}';
+  var currentResult = null;
+  var debounceTimer = null;
+  var inferredCountry = "${defaultCountry}";
 
   function setStatus(status) {
-    statusBadge.className = 'status status-' + status.toLowerCase();
+    statusBadge.className = "status status-" + status.toLowerCase();
     statusText.textContent = status.charAt(0) + status.slice(1).toLowerCase();
-    statusBadge.classList.remove('hidden');
+    statusBadge.classList.remove("hidden");
   }
 
   function hideAll() {
-    statusBadge.classList.add('hidden');
-    resultSection.classList.add('hidden');
-    countryPicker.classList.add('hidden');
-    alternatesSection.classList.add('hidden');
+    statusBadge.classList.add("hidden");
+    resultSection.classList.add("hidden");
+    countryPicker.classList.add("hidden");
+    alternatesSection.classList.add("hidden");
     currentResult = null;
   }
 
   function renderAlternates(alternates) {
-    // Clear existing children safely
     while (alternatesList.firstChild) {
       alternatesList.removeChild(alternatesList.firstChild);
     }
 
     alternates.forEach(function(alt) {
-      const item = document.createElement('div');
-      item.className = 'alternate-item';
+      var item = document.createElement("div");
+      item.className = "alternate-item";
 
-      const code = document.createElement('code');
+      var code = document.createElement("code");
       code.textContent = alt.waLink;
 
-      const btn = document.createElement('button');
-      btn.textContent = 'Open';
-      btn.addEventListener('click', function() {
-        window.open(alt.waLink, '_blank');
+      var btn = document.createElement("button");
+      btn.textContent = "Open";
+      btn.addEventListener("click", function() {
+        window.open(alt.waLink, "_blank");
       });
 
       item.appendChild(code);
@@ -143,31 +143,29 @@ function clientScript(defaultCountry: string): string {
     });
   }
 
-  async function parsePhone() {
-    const text = phoneInput.value.trim();
-    const message = messageInput.value.trim();
+  function parsePhone() {
+    var text = phoneInput.value.trim();
+    var message = messageInput.value.trim();
 
     if (!text) {
       hideAll();
       return;
     }
 
-    try {
-      const res = await fetch('/api/parse', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text,
-          message: message || undefined,
-          countryOverride: countrySelect.value !== inferredCountry ? countrySelect.value : undefined
-        })
-      });
-
-      const data = await res.json();
-
+    fetch("/api/parse", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: text,
+        message: message || undefined,
+        countryOverride: countrySelect.value !== inferredCountry ? countrySelect.value : undefined
+      })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
       if (data.error) {
-        setStatus('INVALID');
-        resultSection.classList.add('hidden');
+        setStatus("INVALID");
+        resultSection.classList.add("hidden");
         return;
       }
 
@@ -177,28 +175,28 @@ function clientScript(defaultCountry: string): string {
       if (data.best) {
         resultLink.textContent = data.best.waLink;
         resultReason.textContent = data.best.reason;
-        resultSection.classList.remove('hidden');
+        resultSection.classList.remove("hidden");
       } else {
-        resultSection.classList.add('hidden');
+        resultSection.classList.add("hidden");
       }
 
       if (data.needsCountryPicker) {
-        countryPicker.classList.remove('hidden');
+        countryPicker.classList.remove("hidden");
       } else {
-        countryPicker.classList.add('hidden');
+        countryPicker.classList.add("hidden");
       }
 
       if (data.alternates && data.alternates.length > 0) {
         renderAlternates(data.alternates);
-        alternatesSection.classList.remove('hidden');
+        alternatesSection.classList.remove("hidden");
       } else {
-        alternatesSection.classList.add('hidden');
+        alternatesSection.classList.add("hidden");
       }
-
-    } catch (err) {
-      console.error('Parse error:', err);
-      setStatus('INVALID');
-    }
+    })
+    .catch(function(err) {
+      console.error("Parse error:", err);
+      setStatus("INVALID");
+    });
   }
 
   function debounce(fn, delay) {
@@ -208,34 +206,33 @@ function clientScript(defaultCountry: string): string {
     };
   }
 
-  phoneInput.addEventListener('input', debounce(parsePhone, 300));
-  messageInput.addEventListener('input', debounce(parsePhone, 300));
-  countrySelect.addEventListener('change', parsePhone);
+  phoneInput.addEventListener("input", debounce(parsePhone, 300));
+  messageInput.addEventListener("input", debounce(parsePhone, 300));
+  countrySelect.addEventListener("change", parsePhone);
 
-  openBtn.addEventListener('click', function() {
+  openBtn.addEventListener("click", function() {
     if (currentResult && currentResult.best && currentResult.best.waLink) {
-      window.open(currentResult.best.waLink, '_blank');
+      window.open(currentResult.best.waLink, "_blank");
     }
   });
 
-  copyLinkBtn.addEventListener('click', async function() {
+  copyLinkBtn.addEventListener("click", function() {
     if (currentResult && currentResult.best && currentResult.best.waLink) {
-      await navigator.clipboard.writeText(currentResult.best.waLink);
-      copyLinkBtn.textContent = 'Copied!';
-      setTimeout(function() { copyLinkBtn.textContent = 'Copy Link'; }, 1500);
+      navigator.clipboard.writeText(currentResult.best.waLink);
+      copyLinkBtn.textContent = "Copied!";
+      setTimeout(function() { copyLinkBtn.textContent = "Copy Link"; }, 1500);
     }
   });
 
-  copyDigitsBtn.addEventListener('click', async function() {
+  copyDigitsBtn.addEventListener("click", function() {
     if (currentResult && currentResult.best && currentResult.best.digits) {
-      await navigator.clipboard.writeText(currentResult.best.digits);
-      copyDigitsBtn.textContent = 'Copied!';
-      setTimeout(function() { copyDigitsBtn.textContent = 'Copy Digits'; }, 1500);
+      navigator.clipboard.writeText(currentResult.best.digits);
+      copyDigitsBtn.textContent = "Copied!";
+      setTimeout(function() { copyDigitsBtn.textContent = "Copy Digits"; }, 1500);
     }
   });
 
-  // Handle paste event for immediate processing
-  phoneInput.addEventListener('paste', function() {
+  phoneInput.addEventListener("paste", function() {
     setTimeout(parsePhone, 50);
   });
 })();
