@@ -41,7 +41,7 @@ function checkLimit(
 }
 
 export const rateLimiter = () =>
-  createMiddleware(async (c, next): Promise<Response | void> => {
+  createMiddleware(async (c, next) => {
     const path = new URL(c.req.url).pathname;
     const ip = getClientIP(c);
 
@@ -65,4 +65,5 @@ export const rateLimiter = () =>
     }
 
     await next();
+    return undefined;
   });
