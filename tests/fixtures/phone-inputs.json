@@ -1,0 +1,187 @@
+[
+  {
+    "input": "+43 660 123 4567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" }
+  },
+  {
+    "input": "0043 660 1234567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" }
+  },
+  {
+    "input": "0660 123 4567",
+    "country": "AT",
+    "expected": { "status": "LIKELY", "e164": "+436601234567" }
+  },
+  {
+    "input": "+49 170 1234567",
+    "country": "DE",
+    "expected": { "status": "CONFIDENT", "e164": "+491701234567" }
+  },
+  {
+    "input": "0049 170 1234567",
+    "country": "DE",
+    "expected": { "status": "CONFIDENT", "e164": "+491701234567" }
+  },
+  {
+    "input": "0170 1234567",
+    "country": "DE",
+    "expected": { "status": "LIKELY", "e164": "+491701234567" }
+  },
+  {
+    "input": "+1 555 123 4567",
+    "country": "US",
+    "expected": { "status": "UNCERTAIN", "e164": "+15551234567" },
+    "note": "555 numbers are fictional/reserved - library marks as possible but not valid"
+  },
+  {
+    "input": "(555) 123-4567",
+    "country": "US",
+    "expected": { "status": "UNCERTAIN" },
+    "note": "555 numbers are fictional/reserved"
+  },
+  {
+    "input": "wa.me/436601234567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" }
+  },
+  {
+    "input": "https://wa.me/491701234567",
+    "country": "DE",
+    "expected": { "status": "CONFIDENT" },
+    "note": "wa.me link already contains country code"
+  },
+  {
+    "input": "tel:+436601234567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" }
+  },
+  {
+    "input": "Call me at +43 660 123 4567 anytime",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" }
+  },
+  {
+    "input": "My number is 0660 1234567, best after 6pm",
+    "country": "AT",
+    "expected": { "status": "LIKELY", "e164": "+436601234567" },
+    "note": "Phone in text with words"
+  },
+  {
+    "input": "+41 79 123 45 67",
+    "country": "CH",
+    "expected": { "status": "CONFIDENT", "e164": "+41791234567" }
+  },
+  {
+    "input": "079 123 45 67",
+    "country": "CH",
+    "expected": { "status": "LIKELY", "e164": "+41791234567" }
+  },
+  {
+    "input": "+44 7911 123456",
+    "country": "GB",
+    "expected": { "status": "CONFIDENT", "e164": "+447911123456" }
+  },
+  {
+    "input": "07911 123456",
+    "country": "GB",
+    "expected": { "status": "UNCERTAIN" },
+    "note": "GB national format without prefix - multiple interpretations"
+  },
+  {
+    "input": "+33 6 12 34 56 78",
+    "country": "FR",
+    "expected": { "status": "CONFIDENT", "e164": "+33612345678" }
+  },
+  {
+    "input": "06 12 34 56 78",
+    "country": "FR",
+    "expected": { "status": "LIKELY", "e164": "+33612345678" }
+  },
+  {
+    "input": "+39 333 123 4567",
+    "country": "IT",
+    "expected": { "status": "CONFIDENT", "e164": "+393331234567" }
+  },
+  {
+    "input": "333 123 4567",
+    "country": "IT",
+    "expected": { "status": "LIKELY", "e164": "+393331234567" }
+  },
+  {
+    "input": "+34 612 345 678",
+    "country": "ES",
+    "expected": { "status": "CONFIDENT", "e164": "+34612345678" }
+  },
+  {
+    "input": "612 345 678",
+    "country": "ES",
+    "expected": { "status": "LIKELY", "e164": "+34612345678" }
+  },
+  {
+    "input": "+31 6 12345678",
+    "country": "NL",
+    "expected": { "status": "CONFIDENT", "e164": "+31612345678" }
+  },
+  {
+    "input": "06 12345678",
+    "country": "NL",
+    "expected": { "status": "LIKELY", "e164": "+31612345678" }
+  },
+  {
+    "input": "abc123",
+    "country": "US",
+    "expected": { "status": "INVALID" }
+  },
+  {
+    "input": "hello world",
+    "country": "US",
+    "expected": { "status": "INVALID" }
+  },
+  {
+    "input": "",
+    "country": "US",
+    "expected": { "status": "INVALID" }
+  },
+  {
+    "input": "12345",
+    "country": "US",
+    "expected": { "status": "INVALID" }
+  },
+  {
+    "input": "Contact: Franz +43 660 111 2222 or Maria +49 170 333 4444",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601112222" },
+    "note": "Multiple numbers - should pick first valid"
+  },
+  {
+    "input": "+43(0)660-123-4567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT" },
+    "note": "Austrian format with trunk code in parens"
+  },
+  {
+    "input": "00436601234567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" }
+  },
+  {
+    "input": "  +43 660 123 4567  ",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" },
+    "note": "Whitespace padding"
+  },
+  {
+    "input": "+43.660.123.4567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" },
+    "note": "Dot separators"
+  },
+  {
+    "input": "Reach out via WhatsApp: wa.me/436601234567?text=Hello",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" },
+    "note": "wa.me link with query param"
+  }
+]

@@ -1,0 +1,13 @@
+name = "wa-me-it-all"
+main = "src/index.tsx"
+compatibility_date = "2024-01-01"
+account_id = "ecf21e85812dfa5b2a35245257fc71f5"
+
+[vars]
+AI_ASSIST = "true"
+MAX_INPUT_LENGTH = "10000"
+MAX_ALTERNATES = "4"
+
+[[routes]]
+pattern = "wa-me-it-all.franzai.com"
+custom_domain = true
