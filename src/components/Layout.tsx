@@ -399,22 +399,21 @@ textarea{
 
 .messengers-list{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
 }
 
 .messenger-link{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:12px 14px;
+  display:block;
+  padding:10px 14px;
   background:#f9fafb;
   border:2px solid #e5e7eb;
-  border-radius:10px;
+  border-radius:8px;
   text-decoration:none;
   color:#374151;
   font-weight:500;
   font-size:14px;
+  text-align:center;
   transition:border-color 0.15s,background-color 0.15s;
 }
 
@@ -425,15 +424,6 @@ textarea{
 
 .messenger-link:active{
   transform:scale(0.98);
-}
-
-.messenger-icon{
-  font-size:18px;
-  flex-shrink:0;
-}
-
-.messenger-name{
-  flex:1;
 }
 
 .hidden{display:none !important}

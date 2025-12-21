@@ -91,22 +91,12 @@ export const App: FC<AppProps> = ({ inferredCountry }) => (
       <div id="messengers-section" class="messengers-section hidden">
         <h3>Open in other apps</h3>
         <div id="messengers-list" class="messengers-list">
-          <a id="link-telegram" class="messenger-link" href="#" target="_blank" rel="noopener">
-            <span class="messenger-icon">✈️</span>
-            <span class="messenger-name">Telegram</span>
-          </a>
-          <a id="link-signal" class="messenger-link" href="#" target="_blank" rel="noopener">
-            <span class="messenger-icon">💬</span>
-            <span class="messenger-name">Signal</span>
-          </a>
-          <a id="link-viber" class="messenger-link" href="#" target="_blank" rel="noopener">
-            <span class="messenger-icon">📞</span>
-            <span class="messenger-name">Viber</span>
-          </a>
-          <a id="link-phone" class="messenger-link" href="#" target="_blank" rel="noopener">
-            <span class="messenger-icon">📱</span>
-            <span class="messenger-name">Phone</span>
-          </a>
+          <a id="link-telegram" class="messenger-link" href="#" target="_blank" rel="noopener">Telegram</a>
+          <a id="link-signal" class="messenger-link" href="#" target="_blank" rel="noopener">Signal</a>
+          <a id="link-viber" class="messenger-link" href="#" target="_blank" rel="noopener">Viber</a>
+          <a id="link-sms" class="messenger-link" href="#" target="_blank" rel="noopener">SMS</a>
+          <a id="link-phone" class="messenger-link" href="#" target="_blank" rel="noopener">Call</a>
+          <a id="link-facetime" class="messenger-link" href="#" target="_blank" rel="noopener">FaceTime</a>
         </div>
       </div>
 
@@ -140,7 +130,9 @@ function clientScript(defaultCountry: string): string {
   var linkTelegram = document.getElementById("link-telegram");
   var linkSignal = document.getElementById("link-signal");
   var linkViber = document.getElementById("link-viber");
+  var linkSms = document.getElementById("link-sms");
   var linkPhone = document.getElementById("link-phone");
+  var linkFacetime = document.getElementById("link-facetime");
 
   var currentResult = null;
   var currentInput = "";
@@ -187,7 +179,9 @@ function clientScript(defaultCountry: string): string {
     linkTelegram.href = "https://t.me/+" + digits;
     linkSignal.href = "https://signal.me/#p/" + e164;
     linkViber.href = "viber://chat?number=" + encodeURIComponent(e164);
+    linkSms.href = "sms:" + e164;
     linkPhone.href = "tel:" + e164;
+    linkFacetime.href = "facetime:" + e164;
     messengersSection.classList.remove("hidden");
   }
 
