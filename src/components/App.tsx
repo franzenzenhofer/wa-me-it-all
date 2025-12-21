@@ -39,7 +39,8 @@ export const App: FC<AppProps> = ({ inferredCountry }) => (
 
       <div id="result-section" class="result-section disabled">
         <div class="result-box">
-          <div id="result-link" class="result-link">https://wa.me/...</div>
+          <div class="result-label">WhatsApp</div>
+          <a id="result-link" class="result-link" href="#" target="_blank" rel="noopener">https://wa.me/...</a>
           <div id="result-reason" class="result-reason">Waiting for input...</div>
         </div>
 
@@ -91,12 +92,30 @@ export const App: FC<AppProps> = ({ inferredCountry }) => (
       <div id="messengers-section" class="messengers-section hidden">
         <h3>Open in other apps</h3>
         <div id="messengers-list" class="messengers-list">
-          <a id="link-telegram" class="messenger-link" href="#" target="_blank" rel="noopener">Telegram</a>
-          <a id="link-signal" class="messenger-link" href="#" target="_blank" rel="noopener">Signal</a>
-          <a id="link-viber" class="messenger-link" href="#" target="_blank" rel="noopener">Viber</a>
-          <a id="link-sms" class="messenger-link" href="#" target="_blank" rel="noopener">SMS</a>
-          <a id="link-phone" class="messenger-link" href="#" target="_blank" rel="noopener">Call</a>
-          <a id="link-facetime" class="messenger-link" href="#" target="_blank" rel="noopener">FaceTime</a>
+          <div class="messenger-item">
+            <div class="messenger-label">Telegram</div>
+            <a id="link-telegram" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="messenger-item">
+            <div class="messenger-label">Signal</div>
+            <a id="link-signal" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="messenger-item">
+            <div class="messenger-label">Viber</div>
+            <a id="link-viber" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="messenger-item">
+            <div class="messenger-label">SMS</div>
+            <a id="link-sms" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="messenger-item">
+            <div class="messenger-label">Call</div>
+            <a id="link-phone" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <div class="messenger-item">
+            <div class="messenger-label">FaceTime</div>
+            <a id="link-facetime" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
+          </div>
         </div>
       </div>
 
@@ -176,12 +195,26 @@ function clientScript(defaultCountry: string): string {
     }
     // e164 is like +436601234567
     var digits = e164.replace("+", "");
-    linkTelegram.href = "https://t.me/+" + digits;
-    linkSignal.href = "https://signal.me/#p/" + e164;
-    linkViber.href = "viber://chat?number=" + encodeURIComponent(e164);
-    linkSms.href = "sms:" + e164;
-    linkPhone.href = "tel:" + e164;
-    linkFacetime.href = "facetime:" + e164;
+    var urls = {
+      telegram: "https://t.me/+" + digits,
+      signal: "https://signal.me/#p/" + e164,
+      viber: "viber://chat?number=" + encodeURIComponent(e164),
+      sms: "sms:" + e164,
+      phone: "tel:" + e164,
+      facetime: "facetime:" + e164
+    };
+    linkTelegram.href = urls.telegram;
+    linkTelegram.textContent = urls.telegram;
+    linkSignal.href = urls.signal;
+    linkSignal.textContent = urls.signal;
+    linkViber.href = urls.viber;
+    linkViber.textContent = urls.viber;
+    linkSms.href = urls.sms;
+    linkSms.textContent = urls.sms;
+    linkPhone.href = urls.phone;
+    linkPhone.textContent = urls.phone;
+    linkFacetime.href = urls.facetime;
+    linkFacetime.textContent = urls.facetime;
     messengersSection.classList.remove("hidden");
   }
 
@@ -195,6 +228,7 @@ function clientScript(defaultCountry: string): string {
     setFeedback("empty");
     setDisabled(true);
     resultLink.textContent = "https://wa.me/...";
+    resultLink.href = "#";
     resultReason.textContent = "Waiting for input...";
     countryHint.textContent = "Auto-detected from your location";
     countryPicker.classList.remove("highlight");
@@ -289,10 +323,12 @@ function clientScript(defaultCountry: string): string {
 
       if (isValid) {
         resultLink.textContent = data.best.waLink;
+        resultLink.href = data.best.waLink;
         resultReason.textContent = data.best.reason;
         updateMessengerLinks(data.best.e164);
       } else {
         resultLink.textContent = "https://wa.me/...";
+        resultLink.href = "#";
         resultReason.textContent = "No valid number found";
         updateMessengerLinks(null);
         currentResult = null;

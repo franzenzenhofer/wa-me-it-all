@@ -206,12 +206,25 @@ textarea{
   border:2px solid #e5e7eb;
 }
 
+.result-label{
+  font-size:12px;
+  font-weight:600;
+  color:#6b7280;
+  margin-bottom:4px;
+}
+
 .result-link{
+  display:block;
   font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
   font-size:14px;
   word-break:break-all;
   color:#075E54;
   font-weight:500;
+  text-decoration:underline;
+}
+
+.result-link:hover{
+  color:#128C7E;
 }
 
 .result-reason{
@@ -398,32 +411,36 @@ textarea{
 }
 
 .messengers-list{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
 }
 
-.messenger-link{
-  display:block;
-  padding:10px 14px;
+.messenger-item{
   background:#f9fafb;
+  border-radius:12px;
+  padding:14px 16px;
   border:2px solid #e5e7eb;
-  border-radius:8px;
-  text-decoration:none;
-  color:#374151;
-  font-weight:500;
+}
+
+.messenger-label{
+  font-size:12px;
+  font-weight:600;
+  color:#6b7280;
+  margin-bottom:4px;
+}
+
+.messenger-url{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
   font-size:14px;
-  text-align:center;
-  transition:border-color 0.15s,background-color 0.15s;
+  word-break:break-all;
+  color:#075E54;
+  font-weight:500;
+  text-decoration:underline;
 }
 
-.messenger-link:hover{
-  border-color:#d1d5db;
-  background:#f3f4f6;
-}
-
-.messenger-link:active{
-  transform:scale(0.98);
+.messenger-url:hover{
+  color:#128C7E;
 }
 
 .hidden{display:none !important}
