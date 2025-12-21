@@ -30,7 +30,8 @@ export async function aiSuggestHandler(c: Context<{ Bindings: Env }>): Promise<R
   const result = await askGemini(
     body.candidates,
     body.inferredCountry,
-    c.env.GEMINI_API_KEY
+    c.env.GEMINI_API_KEY,
+    body.originalInput
   );
 
   if (!result) {

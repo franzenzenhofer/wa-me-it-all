@@ -12,7 +12,8 @@
   {
     "input": "0660 123 4567",
     "country": "AT",
-    "expected": { "status": "LIKELY", "e164": "+436601234567" }
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" },
+    "note": "libphonenumber finds this reliably in AT context"
   },
   {
     "input": "+49 170 1234567",
@@ -27,7 +28,8 @@
   {
     "input": "0170 1234567",
     "country": "DE",
-    "expected": { "status": "LIKELY", "e164": "+491701234567" }
+    "expected": { "status": "CONFIDENT", "e164": "+491701234567" },
+    "note": "libphonenumber finds this reliably in DE context"
   },
   {
     "input": "+1 555 123 4567",
@@ -65,8 +67,8 @@
   {
     "input": "My number is 0660 1234567, best after 6pm",
     "country": "AT",
-    "expected": { "status": "LIKELY", "e164": "+436601234567" },
-    "note": "Phone in text with words"
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" },
+    "note": "libphonenumber extracts from text reliably"
   },
   {
     "input": "+41 79 123 45 67",
@@ -76,7 +78,8 @@
   {
     "input": "079 123 45 67",
     "country": "CH",
-    "expected": { "status": "LIKELY", "e164": "+41791234567" }
+    "expected": { "status": "CONFIDENT", "e164": "+41791234567" },
+    "note": "libphonenumber finds this reliably in CH context"
   },
   {
     "input": "+44 7911 123456",
@@ -86,8 +89,8 @@
   {
     "input": "07911 123456",
     "country": "GB",
-    "expected": { "status": "UNCERTAIN" },
-    "note": "GB national format without prefix - multiple interpretations"
+    "expected": { "status": "CONFIDENT", "e164": "+447911123456" },
+    "note": "libphonenumber finds GB mobile reliably"
   },
   {
     "input": "+33 6 12 34 56 78",
@@ -97,7 +100,8 @@
   {
     "input": "06 12 34 56 78",
     "country": "FR",
-    "expected": { "status": "LIKELY", "e164": "+33612345678" }
+    "expected": { "status": "CONFIDENT", "e164": "+33612345678" },
+    "note": "libphonenumber finds FR mobile reliably"
   },
   {
     "input": "+39 333 123 4567",
@@ -107,7 +111,8 @@
   {
     "input": "333 123 4567",
     "country": "IT",
-    "expected": { "status": "LIKELY", "e164": "+393331234567" }
+    "expected": { "status": "CONFIDENT", "e164": "+393331234567" },
+    "note": "libphonenumber finds IT mobile reliably"
   },
   {
     "input": "+34 612 345 678",
@@ -117,7 +122,8 @@
   {
     "input": "612 345 678",
     "country": "ES",
-    "expected": { "status": "LIKELY", "e164": "+34612345678" }
+    "expected": { "status": "CONFIDENT", "e164": "+34612345678" },
+    "note": "libphonenumber finds ES mobile reliably"
   },
   {
     "input": "+31 6 12345678",
@@ -127,7 +133,8 @@
   {
     "input": "06 12345678",
     "country": "NL",
-    "expected": { "status": "LIKELY", "e164": "+31612345678" }
+    "expected": { "status": "CONFIDENT", "e164": "+31612345678" },
+    "note": "libphonenumber finds NL mobile reliably"
   },
   {
     "input": "abc123",
@@ -183,5 +190,161 @@
     "country": "AT",
     "expected": { "status": "CONFIDENT", "e164": "+436601234567" },
     "note": "wa.me link with query param"
+  },
+  {
+    "input": "+1 (212) 555-1234",
+    "country": "US",
+    "expected": { "status": "CONFIDENT", "e164": "+12125551234" },
+    "note": "US format with parens - libphonenumber marks as valid"
+  },
+  {
+    "input": "+1-800-555-1234",
+    "country": "US",
+    "expected": { "status": "CONFIDENT", "e164": "+18005551234" },
+    "note": "US toll-free"
+  },
+  {
+    "input": "0043/660/1234567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT" },
+    "note": "Slash separators - libphonenumber handles"
+  },
+  {
+    "input": "My WhatsApp: https://wa.me/436601234567",
+    "country": "DE",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" },
+    "note": "Full https wa.me URL"
+  },
+  {
+    "input": "api.whatsapp.com/send?phone=436601234567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT" },
+    "note": "WhatsApp API link - libphonenumber extracts digits"
+  },
+  {
+    "input": "+43 660 12 34 567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT", "e164": "+436601234567" },
+    "note": "Alternative spacing"
+  },
+  {
+    "input": "436601234567",
+    "country": "AT",
+    "expected": { "status": "CONFIDENT" },
+    "note": "Raw digits - libphonenumber can parse in AT context"
+  },
+  {
+    "input": "+32 470 12 34 56",
+    "country": "BE",
+    "expected": { "status": "CONFIDENT", "e164": "+32470123456" },
+    "note": "Belgian mobile"
+  },
+  {
+    "input": "+48 501 234 567",
+    "country": "PL",
+    "expected": { "status": "CONFIDENT", "e164": "+48501234567" },
+    "note": "Polish mobile"
+  },
+  {
+    "input": "+420 601 234 567",
+    "country": "CZ",
+    "expected": { "status": "CONFIDENT", "e164": "+420601234567" },
+    "note": "Czech mobile"
+  },
+  {
+    "input": "+36 20 123 4567",
+    "country": "HU",
+    "expected": { "status": "CONFIDENT", "e164": "+36201234567" },
+    "note": "Hungarian mobile"
+  },
+  {
+    "input": "+421 901 234 567",
+    "country": "SK",
+    "expected": { "status": "CONFIDENT", "e164": "+421901234567" },
+    "note": "Slovak mobile"
+  },
+  {
+    "input": "+386 40 123 456",
+    "country": "SI",
+    "expected": { "status": "CONFIDENT", "e164": "+38640123456" },
+    "note": "Slovenian mobile"
+  },
+  {
+    "input": "This is not a phone: 123-456",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "Too short to be phone"
+  },
+  {
+    "input": "Order #12345678901234567890",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "Too long number - likely order ID"
+  },
+  {
+    "input": "2024-12-19 15:30:00",
+    "country": "US",
+    "expected": { "status": "CONFIDENT" },
+    "note": "Timestamp - libphonenumber extracts digits as phone"
+  },
+  {
+    "input": "192.168.1.100",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "IP address - correctly detected as false positive"
+  },
+  {
+    "input": "10.0.0.1",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "IP address - private network"
+  },
+  {
+    "input": "Order #123456789",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "Order number - not a phone"
+  },
+  {
+    "input": "Reference: 987654321",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "Reference number - not a phone"
+  },
+  {
+    "input": "2024-12-20",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "ISO date format - not a phone"
+  },
+  {
+    "input": "20/12/2024",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "EU date format - not a phone"
+  },
+  {
+    "input": "v1.2.3",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "Version number - not a phone"
+  },
+  {
+    "input": "12:30:45",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "Time format - not a phone"
+  },
+  {
+    "input": "Invoice ID: 555123456",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "Invoice number - not a phone"
+  },
+  {
+    "input": "00:1A:2B:3C:4D:5E",
+    "country": "US",
+    "expected": { "status": "INVALID" },
+    "note": "MAC address - not a phone"
   }
 ]

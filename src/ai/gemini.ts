@@ -14,7 +14,8 @@ interface GeminiResponse {
 export async function askGemini(
   candidates: NumberCandidate[],
   inferredCountry: string,
-  apiKey: string
+  apiKey: string,
+  originalInput?: string
 ): Promise<AiSuggestion | null> {
   const candidateSummary = candidates.map((c, i) => ({
     index: i,
@@ -23,20 +24,23 @@ export async function askGemini(
     confidence: c.confidence,
   }));
 
-  const prompt = `You are analyzing phone number candidates to determine the most likely correct one.
+  const prompt = `Analyze if this input is actually a phone number or something else (IP address, order number, date, etc).
 
-Inferred user country: ${inferredCountry}
+Original input: "${originalInput || 'unknown'}"
+Inferred country: ${inferredCountry}
 
-Candidates:
+Candidates extracted:
 ${JSON.stringify(candidateSummary, null, 2)}
 
-Pick the most likely correct phone number. Consider:
-1. Valid numbers are better than possible-only
-2. Numbers matching the inferred country are more likely for local input
-3. Explicit international format (+) is most reliable
+IMPORTANT: If the input is NOT a phone number (like IP addresses, order numbers, dates, random digits), respond with selectedIndex: -1
 
-Respond with ONLY valid JSON (no markdown):
-{"selectedIndex": <number>, "reason": "<brief explanation>"}`;
+If it IS a phone number, pick the best candidate considering:
+1. Valid numbers over possible-only
+2. Numbers matching inferred country for local input
+3. Explicit + prefix is most reliable
+
+Respond with ONLY valid JSON:
+{"selectedIndex": <number or -1 if not a phone>, "reason": "<brief explanation>"}`;
 
   try {
     const response = await fetch(`${CONFIG.GEMINI_URL}?key=${apiKey}`, {
@@ -65,7 +69,7 @@ Respond with ONLY valid JSON (no markdown):
 
     if (
       typeof parsed.selectedIndex !== 'number' ||
-      parsed.selectedIndex < 0 ||
+      parsed.selectedIndex < -1 ||
       parsed.selectedIndex >= candidates.length
     ) {
       return null;

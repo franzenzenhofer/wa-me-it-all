@@ -1,6 +1,7 @@
 import type { FC } from 'hono/jsx';
 import { raw } from 'hono/html';
-import { COUNTRY_NAMES, COMMON_COUNTRIES } from '../config';
+import { COUNTRY_NAMES, UNKNOWN_COUNTRY } from '../config';
+import { getCountries, getCountryCallingCode } from 'libphonenumber-js';
 
 interface AppProps {
   inferredCountry: string;
@@ -9,8 +10,8 @@ interface AppProps {
 export const App: FC<AppProps> = ({ inferredCountry }) => (
   <div class="container">
     <header class="header">
-      <h1>💬 wa.me it all</h1>
-      <p>Paste any phone number → WhatsApp link</p>
+      <h1><a href="/" id="header-link">wa.me it all</a></h1>
+      <p>Paste any phone number - get WhatsApp link</p>
     </header>
 
     <main class="content">
@@ -19,7 +20,6 @@ export const App: FC<AppProps> = ({ inferredCountry }) => (
         <textarea
           id="phone-input"
           placeholder="e.g. +43 660 123 4567 or paste any text containing a phone number..."
-          autofocus
         />
       </div>
 
@@ -32,51 +32,84 @@ export const App: FC<AppProps> = ({ inferredCountry }) => (
         />
       </div>
 
-      <div id="status-badge" class="status hidden">
-        <span id="status-text">Checking...</span>
+      <div id="feedback-section" class="feedback-section">
+        <div id="feedback-icon" class="feedback-icon"></div>
+        <div id="feedback-text" class="feedback-text">Enter a phone number above to generate a WhatsApp link</div>
       </div>
 
-      <div id="result-section" class="hidden">
+      <div id="result-section" class="result-section disabled">
         <div class="result-box">
-          <div id="result-link" class="result-link"></div>
-          <div id="result-reason" class="result-reason"></div>
+          <div id="result-link" class="result-link">https://wa.me/...</div>
+          <div id="result-reason" class="result-reason">Waiting for input...</div>
         </div>
 
-        <button id="open-btn" class="btn btn-primary">
+        <button id="open-btn" class="btn btn-primary" disabled>
           Open WhatsApp Chat
         </button>
 
         <div class="btn-row">
-          <button id="copy-link-btn" class="btn btn-secondary">
+          <button id="copy-link-btn" class="btn btn-secondary" disabled>
             Copy Link
           </button>
-          <button id="copy-digits-btn" class="btn btn-secondary">
+          <button id="copy-digits-btn" class="btn btn-secondary" disabled>
             Copy Digits
           </button>
         </div>
+
+        <button id="ask-ai-btn" class="btn btn-ai">
+          Ask AI
+        </button>
       </div>
 
-      <div id="country-picker" class="country-picker hidden">
-        <label for="country-select">Select country for local number</label>
+      <div id="country-picker" class="country-picker">
+        <label for="country-select">Country (for numbers without +)</label>
         <select id="country-select">
-          {COMMON_COUNTRIES.map((code) => (
-            <option value={code} selected={code === inferredCountry}>
-              {COUNTRY_NAMES[code] ?? code} ({code})
-            </option>
-          ))}
-          <option disabled>──────────</option>
-          {Object.entries(COUNTRY_NAMES)
-            .filter(([code]) => !COMMON_COUNTRIES.includes(code))
-            .map(([code, name]) => (
-              <option value={code}>{name} ({code})</option>
+          <option value={UNKNOWN_COUNTRY}>Unknown origin</option>
+          <option disabled>---</option>
+          {getCountries()
+            .map((code) => {
+              const name = COUNTRY_NAMES[code] ?? code;
+              let dialCode = '';
+              try { dialCode = '+' + getCountryCallingCode(code); } catch { /* empty */ }
+              return { code, name, dialCode };
+            })
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map(({ code, name, dialCode }) => (
+              <option value={code} selected={code === inferredCountry}>
+                {name} ({dialCode})
+              </option>
             ))}
         </select>
+        <div class="country-hint" id="country-hint">Detected: {inferredCountry}</div>
       </div>
 
-      <div id="alternates-section" class="alternates hidden">
+      <div id="alternates-section" class="alternates-section hidden">
         <h3>Other possibilities</h3>
-        <div id="alternates-list"></div>
+        <div id="alternates-list" class="alternates-list"></div>
       </div>
+
+      <div id="messengers-section" class="messengers-section hidden">
+        <h3>Open in other apps</h3>
+        <div id="messengers-list" class="messengers-list">
+          <a id="link-telegram" class="messenger-link" href="#" target="_blank" rel="noopener">
+            <span class="messenger-icon">✈️</span>
+            <span class="messenger-name">Telegram</span>
+          </a>
+          <a id="link-signal" class="messenger-link" href="#" target="_blank" rel="noopener">
+            <span class="messenger-icon">💬</span>
+            <span class="messenger-name">Signal</span>
+          </a>
+          <a id="link-viber" class="messenger-link" href="#" target="_blank" rel="noopener">
+            <span class="messenger-icon">📞</span>
+            <span class="messenger-name">Viber</span>
+          </a>
+          <a id="link-phone" class="messenger-link" href="#" target="_blank" rel="noopener">
+            <span class="messenger-icon">📱</span>
+            <span class="messenger-name">Phone</span>
+          </a>
+        </div>
+      </div>
+
     </main>
 
     {raw(`<script>${clientScript(inferredCountry)}</script>`)}
@@ -88,8 +121,9 @@ function clientScript(defaultCountry: string): string {
 (function() {
   var phoneInput = document.getElementById("phone-input");
   var messageInput = document.getElementById("message-input");
-  var statusBadge = document.getElementById("status-badge");
-  var statusText = document.getElementById("status-text");
+  var feedbackSection = document.getElementById("feedback-section");
+  var feedbackIcon = document.getElementById("feedback-icon");
+  var feedbackText = document.getElementById("feedback-text");
   var resultSection = document.getElementById("result-section");
   var resultLink = document.getElementById("result-link");
   var resultReason = document.getElementById("result-reason");
@@ -98,46 +132,121 @@ function clientScript(defaultCountry: string): string {
   var copyDigitsBtn = document.getElementById("copy-digits-btn");
   var countryPicker = document.getElementById("country-picker");
   var countrySelect = document.getElementById("country-select");
+  var countryHint = document.getElementById("country-hint");
   var alternatesSection = document.getElementById("alternates-section");
   var alternatesList = document.getElementById("alternates-list");
+  var askAiBtn = document.getElementById("ask-ai-btn");
+  var messengersSection = document.getElementById("messengers-section");
+  var linkTelegram = document.getElementById("link-telegram");
+  var linkSignal = document.getElementById("link-signal");
+  var linkViber = document.getElementById("link-viber");
+  var linkPhone = document.getElementById("link-phone");
 
   var currentResult = null;
+  var currentInput = "";
   var debounceTimer = null;
   var inferredCountry = "${defaultCountry}";
 
-  function setStatus(status) {
-    statusBadge.className = "status status-" + status.toLowerCase();
-    statusText.textContent = status.charAt(0) + status.slice(1).toLowerCase();
-    statusBadge.classList.remove("hidden");
+  var FEEDBACK = {
+    empty: { icon: "", text: "Enter a phone number above to generate a WhatsApp link", type: "info" },
+    loading: { icon: "", text: "Analyzing...", type: "info" },
+    confident: { icon: "", text: "Phone number recognized! Click the button to open WhatsApp.", type: "success" },
+    likely: { icon: "", text: "This looks like a valid number. You can also select a different country below.", type: "success" },
+    uncertain: { icon: "[?]", text: "Multiple interpretations possible. Please verify or select your country below.", type: "warning" },
+    invalid: { icon: "[X]", text: "No valid phone number found. Try a different format like +43 660 123 4567", type: "error" }
+  };
+
+  function setFeedback(state) {
+    var fb = FEEDBACK[state] || FEEDBACK.empty;
+    feedbackIcon.textContent = fb.icon;
+    feedbackText.textContent = fb.text;
+    feedbackSection.className = "feedback-section feedback-" + fb.type;
   }
 
-  function hideAll() {
-    statusBadge.classList.add("hidden");
-    resultSection.classList.add("hidden");
-    countryPicker.classList.add("hidden");
-    alternatesSection.classList.add("hidden");
-    currentResult = null;
+  function setDisabled(isDisabled) {
+    if (isDisabled) {
+      resultSection.classList.add("disabled");
+      openBtn.disabled = true;
+      copyLinkBtn.disabled = true;
+      copyDigitsBtn.disabled = true;
+    } else {
+      resultSection.classList.remove("disabled");
+      openBtn.disabled = false;
+      copyLinkBtn.disabled = false;
+      copyDigitsBtn.disabled = false;
+    }
   }
 
-  function renderAlternates(alternates) {
+  function updateMessengerLinks(e164) {
+    if (!e164) {
+      messengersSection.classList.add("hidden");
+      return;
+    }
+    // e164 is like +436601234567
+    var digits = e164.replace("+", "");
+    linkTelegram.href = "https://t.me/+" + digits;
+    linkSignal.href = "https://signal.me/#p/" + e164;
+    linkViber.href = "viber://chat?number=" + encodeURIComponent(e164);
+    linkPhone.href = "tel:" + e164;
+    messengersSection.classList.remove("hidden");
+  }
+
+  function clearAlternatesList() {
     while (alternatesList.firstChild) {
       alternatesList.removeChild(alternatesList.firstChild);
     }
+  }
 
+  function resetToEmpty() {
+    setFeedback("empty");
+    setDisabled(true);
+    resultLink.textContent = "https://wa.me/...";
+    resultReason.textContent = "Waiting for input...";
+    countryHint.textContent = "Auto-detected from your location";
+    countryPicker.classList.remove("highlight");
+    alternatesSection.classList.add("hidden");
+    clearAlternatesList();
+    askAiBtn.classList.remove("visible");
+    messengersSection.classList.add("hidden");
+    currentResult = null;
+    currentInput = "";
+  }
+
+  function renderAlternates(alternates) {
+    clearAlternatesList();
+    if (!alternates || alternates.length === 0) {
+      alternatesSection.classList.add("hidden");
+      return;
+    }
+
+    alternatesSection.classList.remove("hidden");
     alternates.forEach(function(alt) {
       var item = document.createElement("div");
       item.className = "alternate-item";
 
+      var info = document.createElement("div");
+      info.className = "alternate-info";
+
       var code = document.createElement("code");
       code.textContent = alt.waLink;
 
+      var reason = document.createElement("span");
+      reason.className = "alternate-reason";
+      reason.textContent = alt.reason;
+
+      info.appendChild(code);
+      info.appendChild(reason);
+
       var btn = document.createElement("button");
-      btn.textContent = "Open";
+      btn.textContent = "Use this";
+      btn.className = "btn btn-small";
       btn.addEventListener("click", function() {
-        window.open(alt.waLink, "_blank");
+        resultLink.textContent = alt.waLink;
+        resultReason.textContent = alt.reason;
+        currentResult.best = alt;
       });
 
-      item.appendChild(code);
+      item.appendChild(info);
       item.appendChild(btn);
       alternatesList.appendChild(item);
     });
@@ -146,11 +255,15 @@ function clientScript(defaultCountry: string): string {
   function parsePhone() {
     var text = phoneInput.value.trim();
     var message = messageInput.value.trim();
+    currentInput = text;
 
     if (!text) {
-      hideAll();
+      resetToEmpty();
       return;
     }
+
+    setFeedback("loading");
+    askAiBtn.classList.remove("visible");
 
     fetch("/api/parse", {
       method: "POST",
@@ -164,38 +277,55 @@ function clientScript(defaultCountry: string): string {
     .then(function(res) { return res.json(); })
     .then(function(data) {
       if (data.error) {
-        setStatus("INVALID");
-        resultSection.classList.add("hidden");
+        setFeedback("invalid");
+        setDisabled(true);
+        resultLink.textContent = "https://wa.me/...";
+        resultReason.textContent = "Could not parse phone number";
+        askAiBtn.classList.remove("visible");
         return;
       }
 
       currentResult = data;
-      setStatus(data.status);
+      var statusKey = data.status.toLowerCase();
+      var isValid = data.status !== "INVALID" && data.best;
 
-      if (data.best) {
+      // Single source of truth: status determines everything
+      setFeedback(statusKey);
+      setDisabled(!isValid);
+
+      if (isValid) {
         resultLink.textContent = data.best.waLink;
         resultReason.textContent = data.best.reason;
-        resultSection.classList.remove("hidden");
+        updateMessengerLinks(data.best.e164);
       } else {
-        resultSection.classList.add("hidden");
+        resultLink.textContent = "https://wa.me/...";
+        resultReason.textContent = "No valid number found";
+        updateMessengerLinks(null);
+        currentResult = null;
       }
 
-      if (data.needsCountryPicker) {
-        countryPicker.classList.remove("hidden");
+      if (data.needsCountryPicker || data.status === "UNCERTAIN" || data.status === "LIKELY") {
+        countryPicker.classList.add("highlight");
+        countryHint.textContent = "Try selecting a different country if the number looks wrong";
       } else {
-        countryPicker.classList.add("hidden");
+        countryPicker.classList.remove("highlight");
+        countryHint.textContent = "Detected: " + data.inferredCountry;
       }
 
-      if (data.alternates && data.alternates.length > 0) {
-        renderAlternates(data.alternates);
-        alternatesSection.classList.remove("hidden");
+      // Show Ask AI button when uncertain or has alternates
+      if (data.status === "UNCERTAIN" || (data.alternates && data.alternates.length > 0)) {
+        askAiBtn.classList.add("visible");
       } else {
-        alternatesSection.classList.add("hidden");
+        askAiBtn.classList.remove("visible");
       }
+
+      renderAlternates(data.alternates);
     })
     .catch(function(err) {
       console.error("Parse error:", err);
-      setStatus("INVALID");
+      setFeedback("invalid");
+      setDisabled(true);
+      askAiBtn.classList.remove("visible");
     });
   }
 
@@ -232,9 +362,134 @@ function clientScript(defaultCountry: string): string {
     }
   });
 
+  // Ask AI button
+  askAiBtn.addEventListener("click", function() {
+    if (!currentResult || !currentInput) return;
+
+    askAiBtn.disabled = true;
+    askAiBtn.textContent = "Asking AI...";
+
+    // Gather all candidates (best + alternates)
+    var candidates = [];
+    if (currentResult.best) {
+      candidates.push({
+        e164: currentResult.best.e164,
+        region: currentResult.inferredCountry,
+        confidence: currentResult.status,
+        reason: currentResult.best.reason
+      });
+    }
+    if (currentResult.alternates) {
+      currentResult.alternates.forEach(function(alt) {
+        candidates.push({
+          e164: alt.e164,
+          region: currentResult.inferredCountry,
+          confidence: "UNCERTAIN",
+          reason: alt.reason
+        });
+      });
+    }
+
+    fetch("/api/ai-suggest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        candidates: candidates,
+        inferredCountry: currentResult.inferredCountry,
+        originalInput: currentInput
+      })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(aiResult) {
+      askAiBtn.disabled = false;
+      askAiBtn.textContent = "Ask AI";
+
+      if (aiResult.error) {
+        resultReason.textContent = "AI unavailable: " + aiResult.error;
+        return;
+      }
+
+      if (aiResult.selectedIndex === -1) {
+        // AI says this is not a phone number
+        setFeedback("invalid");
+        setDisabled(true);
+        resultLink.textContent = "https://wa.me/...";
+        resultReason.textContent = "AI: " + aiResult.reason;
+        askAiBtn.classList.remove("visible");
+      } else if (aiResult.selectedIndex === 0 && currentResult.best) {
+        // AI confirms the current best
+        resultReason.textContent = "AI: " + aiResult.reason;
+        setFeedback("confident");
+        askAiBtn.classList.remove("visible");
+      } else if (aiResult.selectedIndex > 0 && currentResult.alternates) {
+        // AI suggests an alternate
+        var selected = currentResult.alternates[aiResult.selectedIndex - 1];
+        if (selected) {
+          resultLink.textContent = selected.waLink;
+          resultReason.textContent = "AI: " + aiResult.reason;
+          currentResult.best = selected;
+          setFeedback("confident");
+          setDisabled(false);
+          askAiBtn.classList.remove("visible");
+        }
+      }
+    })
+    .catch(function() {
+      askAiBtn.disabled = false;
+      askAiBtn.textContent = "Ask AI";
+      resultReason.textContent = "AI request failed";
+    });
+  });
+
   phoneInput.addEventListener("paste", function() {
     setTimeout(parsePhone, 50);
   });
+
+  // Check on page load if there's already content (browser autofill)
+  if (phoneInput.value.trim()) {
+    parsePhone();
+  } else {
+    resetToEmpty();
+  }
+
+  // Also check after a short delay (autofill can be slow)
+  setTimeout(function() {
+    if (phoneInput.value.trim() && !currentResult) {
+      parsePhone();
+    }
+  }, 100);
+
+  // Delayed focus - only if user hasn't interacted yet
+  var userHasInteracted = false;
+  var interactionEvents = ["touchstart", "mousedown", "keydown", "focus"];
+  function markInteracted() {
+    userHasInteracted = true;
+    interactionEvents.forEach(function(evt) {
+      document.removeEventListener(evt, markInteracted, true);
+    });
+  }
+  interactionEvents.forEach(function(evt) {
+    document.addEventListener(evt, markInteracted, true);
+  });
+
+  setTimeout(function() {
+    if (!userHasInteracted && document.activeElement !== phoneInput) {
+      phoneInput.focus();
+    }
+  }, 750);
+
+  // Standalone mode detection
+  var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+
+  // Header link - complete reload when installed
+  var headerLink = document.getElementById("header-link");
+  if (isStandalone) {
+    headerLink.addEventListener("click", function(e) {
+      e.preventDefault();
+      location.reload();
+    });
+  }
+
 })();
 `;
 }

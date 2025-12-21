@@ -34,7 +34,7 @@ export async function parseHandler(c: Context<{ Bindings: Env }>): Promise<Respo
   const inferredCountry = body.countryOverride ?? inferCountry(c.req.raw);
   const maxAlternates = parseInt(c.env.MAX_ALTERNATES) || CONFIG.DEFAULT_MAX_ALTERNATES;
 
-  const rawCandidates = extract(sanitized);
+  const rawCandidates = extract(sanitized, inferredCountry);
   const normalized = normalizeAll(rawCandidates, inferredCountry);
   const result: ParseResult = decide(normalized, inferredCountry, maxAlternates);
 

@@ -32,6 +32,7 @@ export interface ParseRequest {
 export interface AiSuggestRequest {
   candidates: NumberCandidate[];
   inferredCountry: string;
+  originalInput?: string;
 }
 
 export interface AiSuggestion {

@@ -16,6 +16,7 @@
     "predeploy:check": "npm run check"
   },
   "dependencies": {
+    "@google/genai": "^1.34.0",
     "hono": "^4.6.0",
     "libphonenumber-js": "^1.11.0"
   },

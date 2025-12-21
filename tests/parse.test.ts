@@ -16,7 +16,7 @@ interface TestCase {
 }
 
 function parseInput(text: string, country: string) {
-  const rawCandidates = extract(text);
+  const rawCandidates = extract(text, country);
   const normalized = normalizeAll(rawCandidates, country);
   return decide(normalized, country, 4);
 }
