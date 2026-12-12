@@ -199,18 +199,27 @@ textarea{
 }
 
 .result-box{
-  background:#f9fafb;
+  background:#dcf8c6;
   border-radius:12px;
   padding:16px;
   margin-bottom:16px;
-  border:2px solid #e5e7eb;
+  border:2px solid #25D366;
 }
 
 .result-label{
-  font-size:12px;
-  font-weight:600;
-  color:#6b7280;
-  margin-bottom:4px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:18px;
+  font-weight:700;
+  color:#075E54;
+  margin-bottom:8px;
+}
+
+.result-label .icon{
+  width:24px;
+  height:24px;
+  flex-shrink:0;
 }
 
 .result-link{
@@ -285,24 +294,6 @@ textarea{
 .btn-row .btn{
   flex:1;
   margin-bottom:0;
-}
-
-.btn-ai{
-  display:none;
-  background:#6366f1;
-  color:#fff;
-  font-size:14px;
-  padding:12px 16px;
-  margin-top:12px;
-  margin-bottom:0;
-}
-
-.btn-ai.visible{
-  display:block;
-}
-
-.btn-ai:disabled{
-  background:#a5b4fc;
 }
 
 .country-picker{
@@ -424,10 +415,19 @@ textarea{
 }
 
 .messenger-label{
-  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:16px;
   font-weight:600;
-  color:#6b7280;
-  margin-bottom:4px;
+  color:#374151;
+  margin-bottom:6px;
+}
+
+.messenger-label .icon{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
 }
 
 .messenger-url{

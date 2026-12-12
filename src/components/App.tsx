@@ -32,15 +32,18 @@ export const App: FC<AppProps> = ({ inferredCountry }) => (
         />
       </div>
 
-      <div id="feedback-section" class="feedback-section">
+      <div role="status" id="feedback-section" class="feedback-section">
         <div id="feedback-icon" class="feedback-icon"></div>
         <div id="feedback-text" class="feedback-text">Enter a phone number above to generate a WhatsApp link</div>
       </div>
 
       <div id="result-section" class="result-section disabled">
         <div class="result-box">
-          <div class="result-label">WhatsApp</div>
-          <a id="result-link" class="result-link" href="#" target="_blank" rel="noopener">https://wa.me/...</a>
+          <div class="result-label">
+            <svg class="icon" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp
+          </div>
+          <a id="result-link" class="result-link" target="_blank" rel="noopener">https://wa.me/...</a>
           <div id="result-reason" class="result-reason">Waiting for input...</div>
         </div>
 
@@ -57,9 +60,6 @@ export const App: FC<AppProps> = ({ inferredCountry }) => (
           </button>
         </div>
 
-        <button id="ask-ai-btn" class="btn btn-ai">
-          Ask AI
-        </button>
       </div>
 
       <div id="country-picker" class="country-picker">
@@ -93,27 +93,45 @@ export const App: FC<AppProps> = ({ inferredCountry }) => (
         <h3>Open in other apps</h3>
         <div id="messengers-list" class="messengers-list">
           <div class="messenger-item">
-            <div class="messenger-label">Telegram</div>
+            <div class="messenger-label">
+              <svg class="icon" viewBox="0 0 24 24" fill="#229ED9"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              Telegram
+            </div>
             <a id="link-telegram" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
           </div>
           <div class="messenger-item">
-            <div class="messenger-label">Signal</div>
+            <div class="messenger-label">
+              <svg class="icon" viewBox="0 0 24 24" fill="#3A76F0"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.4A9.6 9.6 0 0 1 21.6 12c0 5.302-4.298 9.6-9.6 9.6A9.6 9.6 0 0 1 2.4 12c0-5.302 4.298-9.6 9.6-9.6zm4.22 5.08a.9.9 0 0 0-.62.22l-6.18 5.4-2.62-2.62a.9.9 0 1 0-1.28 1.28l3.3 3.3a.9.9 0 0 0 1.32-.06l6.72-5.88a.9.9 0 0 0-.64-1.64z"/></svg>
+              Signal
+            </div>
             <a id="link-signal" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
           </div>
           <div class="messenger-item">
-            <div class="messenger-label">Viber</div>
+            <div class="messenger-label">
+              <svg class="icon" viewBox="0 0 24 24" fill="#7360F2"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 17.787c-1.137 1.233-2.685 1.912-4.358 1.912-1.502 0-2.953-.563-4.088-1.587-.126-.114-.364-.114-.49 0-1.135 1.024-2.586 1.587-4.088 1.587-.47 0-.933-.053-1.38-.158.044-.01.089-.018.133-.03 1.586-.436 2.958-1.36 3.97-2.673.112-.146.112-.346 0-.492-1.32-1.72-2.047-3.82-2.047-5.912 0-5.304 4.288-9.617 9.56-9.617 3.036 0 5.804 1.42 7.586 3.88.098.136.098.316 0 .452-1.012 1.313-2.384 2.237-3.97 2.673-.044.012-.089.02-.133.03.447.105.91.158 1.38.158 1.502 0 2.953-.563 4.088-1.587.126-.114.364-.114.49 0 1.135 1.024 2.586 1.587 4.088 1.587.47 0 .933-.053 1.38-.158-.044.01-.089.018-.133.03-1.586.436-2.958 1.36-3.97 2.673-.112.146-.112.346 0 .492 1.32 1.72 2.047 3.82 2.047 5.912 0 .788-.094 1.565-.273 2.32z"/></svg>
+              Viber
+            </div>
             <a id="link-viber" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
           </div>
           <div class="messenger-item">
-            <div class="messenger-label">SMS</div>
+            <div class="messenger-label">
+              <svg class="icon" viewBox="0 0 24 24" fill="#5BB974"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/></svg>
+              SMS
+            </div>
             <a id="link-sms" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
           </div>
           <div class="messenger-item">
-            <div class="messenger-label">Call</div>
+            <div class="messenger-label">
+              <svg class="icon" viewBox="0 0 24 24" fill="#34C759"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              Call
+            </div>
             <a id="link-phone" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
           </div>
           <div class="messenger-item">
-            <div class="messenger-label">FaceTime</div>
+            <div class="messenger-label">
+              <svg class="icon" viewBox="0 0 24 24" fill="#32D74B"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+              FaceTime
+            </div>
             <a id="link-facetime" class="messenger-url" href="#" target="_blank" rel="noopener"></a>
           </div>
         </div>
@@ -144,7 +162,6 @@ function clientScript(defaultCountry: string): string {
   var countryHint = document.getElementById("country-hint");
   var alternatesSection = document.getElementById("alternates-section");
   var alternatesList = document.getElementById("alternates-list");
-  var askAiBtn = document.getElementById("ask-ai-btn");
   var messengersSection = document.getElementById("messengers-section");
   var linkTelegram = document.getElementById("link-telegram");
   var linkSignal = document.getElementById("link-signal");
@@ -154,7 +171,7 @@ function clientScript(defaultCountry: string): string {
   var linkFacetime = document.getElementById("link-facetime");
 
   var currentResult = null;
-  var currentInput = "";
+  var revision = 0;
   var debounceTimer = null;
   var inferredCountry = "${defaultCountry}";
 
@@ -188,33 +205,35 @@ function clientScript(defaultCountry: string): string {
     }
   }
 
-  function updateMessengerLinks(e164) {
+  function updateMessengerLinks(e164, message) {
     if (!e164) {
       messengersSection.classList.add("hidden");
       return;
     }
     // e164 is like +436601234567
     var digits = e164.replace("+", "");
-    var urls = {
-      telegram: "https://t.me/+" + digits,
-      signal: "https://signal.me/#p/" + e164,
-      viber: "viber://chat?number=" + encodeURIComponent(e164),
-      sms: "sms:" + e164,
-      phone: "tel:" + e164,
-      facetime: "facetime:" + e164
-    };
-    linkTelegram.href = urls.telegram;
-    linkTelegram.textContent = urls.telegram;
-    linkSignal.href = urls.signal;
-    linkSignal.textContent = urls.signal;
-    linkViber.href = urls.viber;
-    linkViber.textContent = urls.viber;
-    linkSms.href = urls.sms;
-    linkSms.textContent = urls.sms;
-    linkPhone.href = urls.phone;
-    linkPhone.textContent = urls.phone;
-    linkFacetime.href = urls.facetime;
-    linkFacetime.textContent = urls.facetime;
+    var encodedMsg = message ? encodeURIComponent(message) : "";
+
+    // Build URLs - add message where supported
+    var telegramUrl = "https://t.me/+" + digits + (message ? "?text=" + encodedMsg : "");
+    var signalUrl = "https://signal.me/#p/" + e164;
+    var viberUrl = "viber://chat?number=" + encodeURIComponent(e164) + (message ? "&text=" + encodedMsg : "");
+    var smsUrl = "sms:" + e164 + (message ? "?body=" + encodedMsg : "");
+    var phoneUrl = "tel:" + e164;
+    var facetimeUrl = "facetime:" + e164;
+
+    linkTelegram.href = telegramUrl;
+    linkTelegram.textContent = telegramUrl;
+    linkSignal.href = signalUrl;
+    linkSignal.textContent = signalUrl;
+    linkViber.href = viberUrl;
+    linkViber.textContent = viberUrl;
+    linkSms.href = smsUrl;
+    linkSms.textContent = smsUrl;
+    linkPhone.href = phoneUrl;
+    linkPhone.textContent = phoneUrl;
+    linkFacetime.href = facetimeUrl;
+    linkFacetime.textContent = facetimeUrl;
     messengersSection.classList.remove("hidden");
   }
 
@@ -228,16 +247,14 @@ function clientScript(defaultCountry: string): string {
     setFeedback("empty");
     setDisabled(true);
     resultLink.textContent = "https://wa.me/...";
-    resultLink.href = "#";
+    resultLink.removeAttribute("href");
     resultReason.textContent = "Waiting for input...";
     countryHint.textContent = "Auto-detected from your location";
     countryPicker.classList.remove("highlight");
     alternatesSection.classList.add("hidden");
     clearAlternatesList();
-    askAiBtn.classList.remove("visible");
     messengersSection.classList.add("hidden");
     currentResult = null;
-    currentInput = "";
   }
 
   function renderAlternates(alternates) {
@@ -269,9 +286,13 @@ function clientScript(defaultCountry: string): string {
       btn.textContent = "Use this";
       btn.className = "btn btn-small";
       btn.addEventListener("click", function() {
-        resultLink.textContent = alt.waLink;
-        resultReason.textContent = alt.reason;
+        currentResult.alternates = currentResult.alternates.map(function(candidate) {
+          return candidate === alt ? currentResult.best : candidate;
+        });
         currentResult.best = alt;
+        updateLinks();
+        renderAlternates(currentResult.alternates);
+        resultLink.focus();
       });
 
       item.appendChild(info);
@@ -280,59 +301,56 @@ function clientScript(defaultCountry: string): string {
     });
   }
 
-  function parsePhone() {
-    var text = phoneInput.value.trim();
+  function updateLinks() {
+    if (!currentResult) return;
+    var best = currentResult.best;
     var message = messageInput.value.trim();
-    currentInput = text;
+    var url = best.waLink + (message ? "?text=" + encodeURIComponent(message) : "");
+    resultLink.textContent = url;
+    resultLink.href = url;
+    resultReason.textContent = best.reason;
+    updateMessengerLinks(best.e164, message);
+  }
 
-    if (!text) {
-      resetToEmpty();
-      return;
-    }
-
+  function scheduleParse(delay) {
+    clearTimeout(debounceTimer);
+    var requestId = ++revision;
+    resetToEmpty();
+    var text = phoneInput.value.trim();
+    if (!text) return;
     setFeedback("loading");
-    askAiBtn.classList.remove("visible");
+    debounceTimer = setTimeout(function() { parsePhone(text, requestId); }, delay);
+  }
 
+  function parsePhone(text, requestId) {
     fetch("/api/parse", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         text: text,
-        message: message || undefined,
         countryOverride: countrySelect.value !== inferredCountry ? countrySelect.value : undefined
       })
     })
     .then(function(res) { return res.json(); })
     .then(function(data) {
+      if (requestId !== revision) return;
       if (data.error) {
         setFeedback("invalid");
         setDisabled(true);
         resultLink.textContent = "https://wa.me/...";
         resultReason.textContent = "Could not parse phone number";
-        askAiBtn.classList.remove("visible");
+        return;
+      }
+
+      setFeedback(data.status.toLowerCase());
+      if (data.status === "INVALID" || !data.best) {
+        resultReason.textContent = "No valid number found";
         return;
       }
 
       currentResult = data;
-      var statusKey = data.status.toLowerCase();
-      var isValid = data.status !== "INVALID" && data.best;
-
-      // Single source of truth: status determines everything
-      setFeedback(statusKey);
-      setDisabled(!isValid);
-
-      if (isValid) {
-        resultLink.textContent = data.best.waLink;
-        resultLink.href = data.best.waLink;
-        resultReason.textContent = data.best.reason;
-        updateMessengerLinks(data.best.e164);
-      } else {
-        resultLink.textContent = "https://wa.me/...";
-        resultLink.href = "#";
-        resultReason.textContent = "No valid number found";
-        updateMessengerLinks(null);
-        currentResult = null;
-      }
+      setDisabled(false);
+      updateLinks();
 
       if (data.needsCountryPicker || data.status === "UNCERTAIN" || data.status === "LIKELY") {
         countryPicker.classList.add("highlight");
@@ -342,151 +360,49 @@ function clientScript(defaultCountry: string): string {
         countryHint.textContent = "Detected: " + data.inferredCountry;
       }
 
-      // Show Ask AI button when uncertain or has alternates
-      if (data.status === "UNCERTAIN" || (data.alternates && data.alternates.length > 0)) {
-        askAiBtn.classList.add("visible");
-      } else {
-        askAiBtn.classList.remove("visible");
-      }
-
       renderAlternates(data.alternates);
     })
     .catch(function(err) {
+      if (requestId !== revision) return;
       console.error("Parse error:", err);
       setFeedback("invalid");
       setDisabled(true);
-      askAiBtn.classList.remove("visible");
     });
   }
 
-  function debounce(fn, delay) {
-    return function() {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(fn, delay);
-    };
-  }
-
-  phoneInput.addEventListener("input", debounce(parsePhone, 300));
-  messageInput.addEventListener("input", debounce(parsePhone, 300));
-  countrySelect.addEventListener("change", parsePhone);
+  phoneInput.addEventListener("input", function(event) {
+    scheduleParse(event.inputType === "insertFromPaste" ? 0 : 300);
+  });
+  messageInput.addEventListener("input", updateLinks);
+  countrySelect.addEventListener("change", function() { scheduleParse(0); });
 
   openBtn.addEventListener("click", function() {
-    if (currentResult && currentResult.best && currentResult.best.waLink) {
-      window.open(currentResult.best.waLink, "_blank");
-    }
+    if (currentResult) window.open(resultLink.href, "_blank", "noopener");
   });
 
-  copyLinkBtn.addEventListener("click", function() {
-    if (currentResult && currentResult.best && currentResult.best.waLink) {
-      navigator.clipboard.writeText(currentResult.best.waLink);
-      copyLinkBtn.textContent = "Copied!";
-      setTimeout(function() { copyLinkBtn.textContent = "Copy Link"; }, 1500);
-    }
-  });
-
-  copyDigitsBtn.addEventListener("click", function() {
-    if (currentResult && currentResult.best && currentResult.best.digits) {
-      navigator.clipboard.writeText(currentResult.best.digits);
-      copyDigitsBtn.textContent = "Copied!";
-      setTimeout(function() { copyDigitsBtn.textContent = "Copy Digits"; }, 1500);
-    }
-  });
-
-  // Ask AI button
-  askAiBtn.addEventListener("click", function() {
-    if (!currentResult || !currentInput) return;
-
-    askAiBtn.disabled = true;
-    askAiBtn.textContent = "Asking AI...";
-
-    // Gather all candidates (best + alternates)
-    var candidates = [];
-    if (currentResult.best) {
-      candidates.push({
-        e164: currentResult.best.e164,
-        region: currentResult.inferredCountry,
-        confidence: currentResult.status,
-        reason: currentResult.best.reason
-      });
-    }
-    if (currentResult.alternates) {
-      currentResult.alternates.forEach(function(alt) {
-        candidates.push({
-          e164: alt.e164,
-          region: currentResult.inferredCountry,
-          confidence: "UNCERTAIN",
-          reason: alt.reason
-        });
-      });
-    }
-
-    fetch("/api/ai-suggest", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        candidates: candidates,
-        inferredCountry: currentResult.inferredCountry,
-        originalInput: currentInput
-      })
-    })
-    .then(function(res) { return res.json(); })
-    .then(function(aiResult) {
-      askAiBtn.disabled = false;
-      askAiBtn.textContent = "Ask AI";
-
-      if (aiResult.error) {
-        resultReason.textContent = "AI unavailable: " + aiResult.error;
-        return;
+  function bindCopy(button, getValue) {
+    var label = button.textContent;
+    var timer;
+    button.addEventListener("click", async function() {
+      if (!currentResult) return;
+      try {
+        await navigator.clipboard.writeText(getValue());
+        button.textContent = "Copied!";
+      } catch {
+        button.textContent = "Copy failed";
       }
-
-      if (aiResult.selectedIndex === -1) {
-        // AI says this is not a phone number
-        setFeedback("invalid");
-        setDisabled(true);
-        resultLink.textContent = "https://wa.me/...";
-        resultReason.textContent = "AI: " + aiResult.reason;
-        askAiBtn.classList.remove("visible");
-      } else if (aiResult.selectedIndex === 0 && currentResult.best) {
-        // AI confirms the current best
-        resultReason.textContent = "AI: " + aiResult.reason;
-        setFeedback("confident");
-        askAiBtn.classList.remove("visible");
-      } else if (aiResult.selectedIndex > 0 && currentResult.alternates) {
-        // AI suggests an alternate
-        var selected = currentResult.alternates[aiResult.selectedIndex - 1];
-        if (selected) {
-          resultLink.textContent = selected.waLink;
-          resultReason.textContent = "AI: " + aiResult.reason;
-          currentResult.best = selected;
-          setFeedback("confident");
-          setDisabled(false);
-          askAiBtn.classList.remove("visible");
-        }
-      }
-    })
-    .catch(function() {
-      askAiBtn.disabled = false;
-      askAiBtn.textContent = "Ask AI";
-      resultReason.textContent = "AI request failed";
+      clearTimeout(timer);
+      timer = setTimeout(function() { button.textContent = label; }, 1500);
     });
-  });
-
-  phoneInput.addEventListener("paste", function() {
-    setTimeout(parsePhone, 50);
-  });
-
-  // Check on page load if there's already content (browser autofill)
-  if (phoneInput.value.trim()) {
-    parsePhone();
-  } else {
-    resetToEmpty();
   }
 
-  // Also check after a short delay (autofill can be slow)
+  bindCopy(copyLinkBtn, function() { return resultLink.href; });
+  bindCopy(copyDigitsBtn, function() { return currentResult.best.digits; });
+
+  var initialPhone = phoneInput.value;
+  scheduleParse(0);
   setTimeout(function() {
-    if (phoneInput.value.trim() && !currentResult) {
-      parsePhone();
-    }
+    if (revision === 1 && phoneInput.value !== initialPhone) scheduleParse(0);
   }, 100);
 
   // Delayed focus - only if user hasn't interacted yet

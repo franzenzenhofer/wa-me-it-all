@@ -4,6 +4,7 @@
  * Visual E2E tests - takes screenshots and verifies UI rendering
  */
 
+import { checkRecipient } from './recipient.mjs';
 import { chromium } from 'playwright';
 
 const BASE_URL = 'https://wa-me-it-all.franzai.com';
@@ -115,6 +116,9 @@ async function runVisualTests() {
     } else {
       console.log('   ✅ No console errors');
     }
+
+    await page.evaluate(checkRecipient);
+    console.log('✅ Recipient selection and stale response checks passed');
 
     console.log('\n📸 All screenshots saved to ./screenshots/');
 

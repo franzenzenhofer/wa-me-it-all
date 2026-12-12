@@ -4,7 +4,6 @@ import { rateLimiter } from './middleware/rateLimit';
 import { Layout } from './components/Layout';
 import { App } from './components/App';
 import { parseHandler } from './handlers/parse';
-import { aiSuggestHandler } from './handlers/ai-suggest';
 import { inferCountry } from './geo/infer';
 import { getOgImageBytes } from './assets/og-image';
 import type { Env } from './types';
@@ -25,7 +24,6 @@ app.get('/', (c) => {
 });
 
 app.post('/api/parse', parseHandler);
-app.post('/api/ai-suggest', aiSuggestHandler);
 
 app.get('/health', (c) => c.json({ status: 'ok', timestamp: Date.now() }));
 

@@ -28,8 +28,7 @@ const tests = [
       text.includes('feedback-section') &&
       text.includes('result-section') &&
       text.includes('country-picker') &&
-      text.includes('install-section') &&
-      text.includes('install-btn'),
+      text.includes('messengers-section'),
   },
 
   // Austrian numbers
@@ -227,38 +226,6 @@ const tests = [
     method: 'POST',
     path: '/api/parse',
     rawBody: 'not json',
-    expectedStatus: 400,
-    validate: (data) => data.error !== undefined,
-  },
-
-  // AI endpoint tests
-  {
-    name: 'AI suggest endpoint exists',
-    method: 'POST',
-    path: '/api/ai-suggest',
-    body: {
-      candidates: [
-        { e164: '+436601234567', region: 'AT', confidence: 'LIKELY', reason: 'test' },
-      ],
-      inferredCountry: 'AT',
-    },
-    expectedStatus: [200, 503], // 200 if AI works, 503 if unavailable
-    validate: (data) =>
-      data.selectedIndex !== undefined || data.error !== undefined,
-  },
-  {
-    name: 'AI suggest rejects missing candidates',
-    method: 'POST',
-    path: '/api/ai-suggest',
-    body: { inferredCountry: 'AT' },
-    expectedStatus: 400,
-    validate: (data) => data.error !== undefined,
-  },
-  {
-    name: 'AI suggest rejects missing country',
-    method: 'POST',
-    path: '/api/ai-suggest',
-    body: { candidates: [] },
     expectedStatus: 400,
     validate: (data) => data.error !== undefined,
   },
