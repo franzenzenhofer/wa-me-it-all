@@ -207,7 +207,7 @@ const tests = [
     name: 'Too short number returns INVALID',
     method: 'POST',
     path: '/api/parse',
-    body: { text: '12345' },
+    body: { text: '12345', countryOverride: 'US' },
     expectedStatus: 200,
     validate: (data) => data.status === 'INVALID',
   },
